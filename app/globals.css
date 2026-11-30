@@ -160,3 +160,8 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Çerez bandı: daha önce karar verilmişse ilk boyamada gizle (bkz. app/layout.tsx) */
+html[data-cerez="karar"] [data-cerez-bandi] {
+  display: none;
+}

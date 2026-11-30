@@ -30,15 +30,22 @@ export function OnayVePikseller({ kodlar }: { kodlar: TakipKodlari }) {
   // `undefined` = sunucuda / henüz okunmadı, `null` = karar verilmemiş
   const durum = useSyncExternalStore(onayAbone, onayAnlik, onaySunucuAnlik);
 
-  // Okunmadan ne bant ne piksel — ilk karede yanıp sönmesin.
-  if (durum === undefined) return null;
-
   if (durum === "kabul") return <Pikseller kodlar={kodlar} />;
   if (durum === "ret") return null;
 
+  /*
+   * `undefined` (sunucu / hidrasyon öncesi) ve `null` (karar yok) için bant
+   * basılır. Bandın STATİK HTML'de gelmesi bilinçli: önceden yalnızca
+   * hidrasyondan sonra çıkıyordu ve mobilde ekranın en büyük metin bloğu
+   * olduğu için Google'ın LCP ölçümünü JavaScript yüklenene kadar geciktirdi
+   * (laboratuvarda 6,2 sn). Daha önce karar vermiş ziyaretçide bant,
+   * layout'taki satır içi betik + `html[data-cerez=karar]` kuralıyla ilk
+   * boyamada gizlenir; hidrasyondan sonra da hiç render edilmez.
+   */
   return (
     <div
       role="dialog"
+      data-cerez-bandi
       aria-label={cerez.baslik}
       className="fixed inset-x-0 bottom-0 z-[70] border-t border-bone/15 bg-charcoal/97 backdrop-blur-md"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}

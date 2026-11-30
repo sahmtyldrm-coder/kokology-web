@@ -133,7 +133,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="tr"
       className={`${anton.variable} ${fraunces.variable} ${hanken.variable} ${caveat.variable} h-full antialiased`}
+      // Aşağıdaki satır içi betik <html>'e `data-cerez` ekliyor; React bunu
+      // hidrasyonda fark olarak görmesin.
+      suppressHydrationWarning
     >
+      {takipVar && (
+        <head>
+          {/* Çerez bandı statik HTML'de geliyor (bkz. OnayVePikseller). Daha
+              önce karar vermiş ziyaretçide bant, ilk boyamadan ÖNCE CSS ile
+              gizlenir — yanıp sönmez. Çerez adı lib/onay.ts ile aynı. */}
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `try{if(/(?:^|;\\s*)${ONAY_CEREZI}=(kabul|ret)/.test(document.cookie))document.documentElement.setAttribute("data-cerez","karar")}catch(e){}`,
+            }}
+          />
+        </head>
+      )}
       <body className="min-h-full bg-charcoal text-bone flex flex-col overflow-x-hidden">
         <a
           href="#icerik"
