@@ -124,10 +124,7 @@ export const business = {
   /** Sipariş alınan platformların görünen adları — S.S.S. metninde kullanılır */
   orderingPlatforms: [
     "Yemeksepeti",
-    "Getir Yemek",
-    "Uber Eats",
-    "Migros Yemek",
-    "Trendyol Yemek",
+    "Trendyol Go",
   ],
 
   /** Ödeme — işletmeden teyitli */
@@ -178,10 +175,10 @@ export const business = {
  * "kokoreç" ana terim, "sokak lezzetleri" ikincil.
  */
 export const seo = {
-  title: "Kokology — Bursa Nilüfer Kokoreççi | Ataevler Kokoreç & Sokak Lezzetleri",
-  titleTemplate: "%s | Kokology Bursa Kokoreç",
+  title: "Kokology — Bursa Nilüfer Kokoreççi | Ataevler Kokoreç",
+  titleTemplate: "%s | Kokology Bursa",
   description:
-    "Ataevler'de kokoreççi. Odun ateşinde çevrilen kokoreç, yanında köfte, sucuk, midye dolma ve pilav. Her gün gece 03.00'e kadar açık. Yılmaz Akkılıç Cd., Nilüfer / Bursa.",
+    "Ataevler'de kokoreççi. Odun ateşinde kokoreç, köfte, sucuk, midye dolma ve pilav. Her gün gece 03.00'e kadar açık. Yılmaz Akkılıç Cd., Nilüfer / Bursa.",
   keywords: [
     "kokoreç Bursa",
     "Bursa kokoreççi",
@@ -575,9 +572,9 @@ export const culture = {
    */
   rating: {
     value: 4.8,
-    count: 308,
+    count: 309,
     source: "Google",
-    label: "Google'da 308 yorum", // 2026-11-25 Google İşletme Profili (Haritalar: 4,8 / 308)
+    label: "Google'da 309 yorum", // 2026-11-30 Google İşletme Profili (Haritalar: 4,8 / 309)
   },
   instagram: {
     label: "Instagram'da takip et",
@@ -658,7 +655,7 @@ export const faq = {
     },
     {
       q: "Kokology'ye nasıl sipariş verilir?",
-      a: "Online yemek platformlarından sipariş edebilirsiniz: Yemeksepeti, Getir Yemek, Uber Eats, Migros Yemek ve Trendyol Yemek. Doğrudan 0531 715 11 95 numarasını arayarak da paket sipariş verebilirsiniz.",
+      a: "Yemeksepeti ve Trendyol Go üzerinden online sipariş verebilirsiniz. Doğrudan 0531 715 11 95 numarasını arayarak da paket sipariş verebilirsiniz.",
     },
     {
       q: "Paket servis var mı?",

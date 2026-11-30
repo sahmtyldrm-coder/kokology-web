@@ -74,7 +74,7 @@ export const bulBiziSayfa = {
 };
 
 export const siparisSayfa = {
-  title: "Paket Sipariş — Trendyol Go ve Yemeksepeti | Kokology Bursa Nilüfer",
+  title: "Paket Sipariş: Trendyol Go ve Yemeksepeti | Kokology Bursa",
   description:
     "Kokology'den paket kokoreç siparişi: Trendyol Go ve Yemeksepeti'nde Kokology Ataevler. Telefonla gel-al sipariş de var. Her gün 11.00–03.00, Nilüfer / Bursa.",
   breadcrumb: "Paket Sipariş",

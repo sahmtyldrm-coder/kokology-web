@@ -30,8 +30,42 @@ export function jsonLdString(data: unknown): string {
   return JSON.stringify(data).replace(/</g, "\\u003c");
 }
 
-function sameAs(isletme: { social: Record<string, string> }): string[] {
-  return Object.values(isletme.social).filter(Boolean);
+/**
+ * Aynı işletmeyi gösteren resmi profiller: Haritalar sayfası, sosyal medya ve
+ * sipariş platformlarındaki işletme sayfaları. Google ve yapay zekâ araçları
+ * bu listeyle "hepsi aynı yer" bağını kurar.
+ *
+ * Google'ın "yorum yaz" bağlantısı bilerek dışarıda: bir profil değil, form.
+ */
+function sameAs(isletme: {
+  social: Record<string, string>;
+  ordering: Record<string, string>;
+  maps: { placeUrl: string };
+}): string[] {
+  const { googleReview: _yorum, ...sosyal } = isletme.social;
+  void _yorum;
+  return [
+    isletme.maps.placeUrl,
+    ...Object.values(sosyal),
+    ...Object.values(isletme.ordering),
+  ].filter((v): v is string => Boolean(v && v.trim()));
+}
+
+/** Sipariş platformları → schema.org OrderAction (yalnızca linki olanlar). */
+function siparisEylemleri(ordering: Record<string, string>) {
+  return Object.values(ordering)
+    .filter((v) => v && v.trim())
+    .map((urlTemplate) => ({
+      "@type": "OrderAction",
+      target: {
+        "@type": "EntryPoint",
+        urlTemplate,
+        actionPlatform: [
+          "https://schema.org/DesktopWebPlatform",
+          "https://schema.org/MobileWebPlatform",
+        ],
+      },
+    }));
 }
 
 /* -------------------------------------------------------------------------- */
@@ -446,6 +480,13 @@ export async function siteSchema() {
         acceptsReservations:
           "Grup ve topluluk etkinlikleri için telefonla rezervasyon alınır",
         hasMenu: { "@id": `${site}/#menu` },
+        areaServed: {
+          "@type": "City",
+          name: `${isletme.address.town}, ${isletme.address.city}`,
+        },
+        ...(siparisEylemleri(isletme.ordering).length > 0 && {
+          potentialAction: siparisEylemleri(isletme.ordering),
+        }),
         ...(sameAs(isletme).length > 0 && { sameAs: sameAs(isletme) }),
         ...(await reviewSchema()),
       },

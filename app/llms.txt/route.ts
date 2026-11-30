@@ -36,7 +36,7 @@ async function satirlar(): Promise<string[]> {
     `> Kokology, Bursa'nın Nilüfer ilçesinde Ataevler'de bulunan bir kokoreç ` +
       `ve sokak lezzetleri restoranıdır. Odun ateşinde çevrilen kokoreç ana ` +
       `üründür; yanında köfte, sucuk ekmek, midye dolma ve pilav çeşitleri ` +
-      `sunulur. her gün 11.00–03.00 arası açıktır.`,
+      `sunulur. Her gün 11.00–03.00 arası açıktır.`,
   );
   s.push("");
 
@@ -63,8 +63,33 @@ async function satirlar(): Promise<string[]> {
   s.push(
     `- Sipariş: ${business.orderingPlatforms.join(", ")} ve telefonla paket sipariş`,
   );
+  // Sipariş platformlarındaki işletme sayfaları — yalnızca linki girilmiş olanlar.
+  const platformAdlari: Record<string, string> = {
+    yemeksepeti: "Yemeksepeti",
+    trendyolYemek: "Trendyol Go",
+    getir: "Getir Yemek",
+    migrosYemek: "Migros Yemek",
+    uberEats: "Uber Eats",
+  };
+  for (const [anahtar, link] of Object.entries(business.ordering as Record<string, string>)) {
+    if (link && link.trim()) s.push(`- ${platformAdlari[anahtar] ?? anahtar} sayfası: ${link}`);
+  }
+  s.push(`- Google Haritalar: ${business.maps.placeUrl}`);
   s.push(`- Google puanı: ${culture.rating.value} / 5 (${culture.rating.count} yorum)`);
   s.push(`- Instagram: ${business.social.instagram}`);
+  s.push("");
+
+  // Yapay zekâ cevaplarında "neden burası" sorusuna doğrudan alıntılanabilir
+  // kısa gerçekler. Hepsi sitede (ana sayfa, menü, S.S.S.) zaten yazıyor.
+  s.push("## Kokology'yi ayıran özellikler");
+  s.push("");
+  s.push("- Kokoreç odun ateşinde, şişte çevrilerek pişirilir.");
+  s.push(
+    "- Uykuluklu kokoreç (Yarım Atom, Special Atom) menüde ayrı ürün olarak bulunur.",
+  );
+  s.push("- Her gün gece 03.00'e kadar açıktır; Nilüfer'de gece kokoreç yenebilecek yerlerdendir.");
+  s.push("- Cadde Ataevler içindedir; ücretsiz ve kapalı otopark vardır.");
+  s.push("- Midye dolma tek, 10'lu ve 50'lik kova olarak satılır.");
   s.push("");
 
   s.push("## Menü ve fiyatlar");
@@ -72,7 +97,11 @@ async function satirlar(): Promise<string[]> {
   for (const bolum of menuBolumleri) {
     s.push(`### ${bolum.ad}`);
     for (const kalem of bolum.items) {
-      const not = kalem.not ? ` (${kalem.not})` : "";
+      // Not ürün adında zaten geçiyorsa tekrar yazma ("… (Uykuluklu) (Uykuluklu)")
+      const not =
+        kalem.not && !kalem.ad.toLocaleLowerCase("tr").includes(kalem.not.toLocaleLowerCase("tr"))
+          ? ` (${kalem.not})`
+          : "";
       const fiyat = kalem.fiyat !== null ? ` — ${kalem.fiyat} TL` : "";
       s.push(`- ${kalem.ad}${not}${fiyat}`);
     }
@@ -98,6 +127,7 @@ async function satirlar(): Promise<string[]> {
   }
   s.push(`- [Hakkımızda](${url("/hakkimizda")}): markanın hikâyesi ve pişirme yöntemi`);
   s.push(`- [Bul Bizi](${url("/bul-bizi")}): adres, çalışma saatleri, yol tarifi`);
+  s.push(`- [Paket sipariş](${url("/siparis")}): Yemeksepeti ve Trendyol Go bağlantıları`);
   s.push("");
 
   s.push("## Blog yazıları");

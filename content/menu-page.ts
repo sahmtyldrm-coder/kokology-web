@@ -9,7 +9,7 @@ import { business } from "@/content/tr";
  * gerekiyor. Metinler ana sayfanınkini tekrar etmez — kopya içerik sayılmasın.
  */
 export const menuPage = {
-  title: "Menü ve Fiyatlar — Bursa Nilüfer Kokoreç Fiyatları",
+  title: "Menü ve Fiyatlar: Nilüfer Kokoreç Fiyatları | Kokology",
   description:
     "Kokology güncel menü ve fiyat listesi. Çeyrek kokoreç 230 ₺'den başlıyor; köfte, sucuk, midye dolma, pilav ve içecekler. Ataevler, Nilüfer / Bursa.",
   breadcrumb: "Menü",

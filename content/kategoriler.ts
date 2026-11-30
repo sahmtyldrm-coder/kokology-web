@@ -36,7 +36,7 @@ export type Kategori = {
 export const kategoriler: Kategori[] = [
   {
     slug: "kokorec",
-    title: "Bursa Kokoreç Fiyatları — Çeyrek, Yarım, Tam | Kokology Ataevler",
+    title: "Bursa Kokoreç Fiyatları: Çeyrek, Yarım, Tam | Kokology",
     description:
       "Kokology'de kokoreç fiyatları: çeyrek {Çeyrek Kokoreç}, yarım {Yarım Kokoreç}, tam {Tam Kokoreç}. Odun ateşinde çevrilen kokoreç, Ataevler / Nilüfer. Gece 03.00'e kadar açık.",
     h1: "Bursa'da kokoreç: çeyrekten tama",
@@ -145,7 +145,7 @@ export const kategoriler: Kategori[] = [
   },
   {
     slug: "pilav",
-    title: "Tavuklu Pilav, Kokoreçli Pilav, Sporcu Pilav | Kokology Bursa",
+    title: "Tavuklu, Kokoreçli ve Sporcu Pilav | Kokology Bursa",
     description:
       "Kokology'de pilav çeşitleri: tavuklu pilav {Tavuklu Pilav}, sporcu pilav (300 gr ızgara bonfile) {Sporcu Pilav}, kokoreçli pilav {Kokoreçli Pilav}. Ataevler / Nilüfer, Bursa.",
     h1: "Tereyağlı pilav — üstü size kalmış",
@@ -172,7 +172,7 @@ export const kategoriler: Kategori[] = [
   },
   {
     slug: "icecekler",
-    title: "Ayran, Şalgam, Turşu Suyu ve İçecekler | Kokology Bursa Ataevler",
+    title: "Ayran, Şalgam, Turşu Suyu ve İçecekler | Kokology Bursa",
     description:
       "Kokology içecek fiyatları: Özerihisar ayran {Özerihisar Ayran}, şalgam {Adanus Şalgam}, turşu suyu {Turşu Suyu}, Uludağ gazoz {Uludağ Gazoz}. Ataevler / Nilüfer, Bursa.",
     h1: "Yanında ne içilir?",
