@@ -15,6 +15,8 @@
  * kalır ve veri modelinin şeklini belirler.
  */
 
+import { yayinTarihiGeldi } from "@/lib/yayin";
+
 export type Blok =
   | { tip: "paragraf"; metin: string }
   | { tip: "baslik"; metin: string }
@@ -1680,6 +1682,182 @@ export const yazilar: Yazi[] = [
       { href: "/blog/bursa-kokorec-siparis-paket-kokorec", label: "Bursa'da kokoreç siparişi" },
       { href: "/blog/bursada-ne-yenir-sokak-lezzetleri", label: "Bursa'da ne yenir? Sokak lezzetleri" }
     ]
+  },
+  {
+    slug: "midye-ne-zaman-yenir-hangi-aylarda-yenir",
+    title: "Midye Ne Zaman Yenir? Hangi Aylarda Yenir? | Kokology Bursa",
+    description: "Midye hangi aylarda yenir, kışın daha mı iyi, yazın yenir mi? \"R'li aylar\" kuralının mantığı ve midye dolmayı her mevsim güvenle yemek için bakılacaklar.",
+    h1: "Midye ne zaman yenir? Hangi aylarda yenir?",
+    ozet: "\"R'li aylar\" kuralı nereden geliyor, kışın midye neden daha rahat yenir ve mevsim ne olursa olsun midye dolmada nelere bakılmalı.",
+    tarih: "2026-12-02",
+    etiket: "Merak edilenler",
+    okumaDakika: 4,
+    image: "/images/urun/kokology-midye-dolma-bursa-nilufer-04.jpg",
+    alt: "Limonlu midye dolma tabağı, kış akşamı — Kokology Bursa Nilüfer Ataevler",
+    bloklar: [
+      {tip: "paragraf", metin: "Hava soğuyunca midye tezgâhlarının önü de kalabalıklaşır. Bu kalabalığın bir nedeni de eski bir inanış: midyenin asıl mevsimi kıştır. Kısa cevap şu: soğuk aylar midye dolma için en rahat dönemdir, ama yılın her ayında belirleyici olan takvimden çok midyenin nereden geldiği ve nasıl saklandığıdır."},
+      {tip: "baslik", metin: "Midye hangi aylarda yenir?"},
+      {tip: "paragraf", metin: "Halk arasında bilinen kural, adında \"r\" harfi geçen aylarda midye yenir, geçmeyen aylarda yenmez. Türkçede bu aylar mayıs, haziran, temmuz ve ağustosa denk gelir. Yani kurala göre midye mevsimi eylülde açılır, nisanda kapanır."},
+      {tip: "liste", ogeler: ["Eylül – Kasım: Hava serinler, midye mevsimi açılır.", "Aralık – Şubat: Midye dolma için en rahat dönem. Soğuk havada pişmiş midye tezgâhta daha yavaş bozulur.", "Mart – Nisan: Mevsim sürer; havalar ısındıkça saklamaya daha çok dikkat edilmeli.", "Mayıs – Ağustos: Kuralın \"yenmez\" dediği aylar. Bugün yasak değil, dikkat dönemi olarak görmek daha doğru."]},
+      {tip: "baslik", metin: "Kışın midye neden daha rahat yenir?"},
+      {tip: "liste", ogeler: ["Hava soğuktur: Midye dolma pişirildikten sonra oda sıcaklığında bekler. Sıcak havada bakteri çok daha hızlı çoğalır; kışın bu risk belirgin şekilde azalır.", "Deniz suyu soğuktur: Midyede toksin birikmesine yol açabilen alg patlamaları genellikle ılık sularda görülür.", "Tezgâh hızlı döner: Soğuk gecelerde midyeye ilgi artar, kalabalık tezgâhta midye uzun süre beklemez."]},
+      {tip: "baslik", metin: "Yazın midye yenmez mi?"},
+      {tip: "paragraf", metin: "Yenir. Kuralın ortaya çıktığı dönemde soğuk zincir yoktu; sıcak ayda toplanan, saatlerce taşınan midye gerçekten riskliydi. Bugün denetimli üretim, kayıtlı tedarik ve soğuk muhafaza sayesinde yazın da güvenle midye yenebiliyor. Yalnız yaz aylarında seçici olmak gerekir: güneş altında, açıkta saatlerce duran midyeden uzak durun."},
+      {tip: "baslik", metin: "Mevsim ne olursa olsun bakılacak üç şey"},
+      {tip: "liste", ogeler: ["Koku: Midye dolma deniz kokar. Ekşi ya da keskin bir koku varsa yemeyin.", "Görünüş: Midye dolgun ve parlak, pirinç tane tane olmalı. Büzüşmüş, kurumuş ya da sulanmış midye taze değildir.", "Bekleme: Midyenin nerede ve ne kadar beklediğine bakın. Kapalı, serin ve sürümü yüksek tezgâh her zaman daha güvenlidir."]},
+      {tip: "paragraf", metin: "Taze midyeyi nasıl anlayacağınızı \"Midye dolma neyden yapılır, zararlı mı?\" yazımızda daha ayrıntılı anlattık. Midye sonrası rahatsızlık hissedenler için belirtiler ve yapılması gerekenler de \"Midye zehirlenmesi\" yazımızda."},
+      {tip: "not", metin: "Bu yazı genel bilgi içindir, tıbbi tavsiye değildir. Kabuklu deniz ürünü alerjiniz varsa mevsim fark etmeksizin midye yemeyin."},
+      {tip: "baslik", metin: "Kış gecesinin ikilisi: kokoreç ve midye"},
+      {tip: "paragraf", metin: "Kokoreç yağlı ve baharatlı, midye dolma ise limonla hafif ve ferah. Soğuk bir akşam ikisi birlikte iyi gider. Kokology'de midye dolma limonla servis edilir: tanesi 25 ₺, 10'lu tabak 250 ₺, kalabalık sofralar için 50'lik kova 1150 ₺. Her gün 11.00 ile 03.00 arası açığız."},
+      {tip: "alinti", metin: "Takvim yol gösterir; son sözü midyenin kokusu söyler."}
+    ],
+    ilgili: [
+      { href: "/blog/midye-dolma-neyden-yapilir-zararli-mi", label: "Midye dolma neyden yapılır, zararlı mı?" },
+      { href: "/blog/midye-zehirlenmesi-belirtileri-ne-yapmali", label: "Midye zehirlenmesi belirtileri" },
+      { href: "/menu/midye", label: "Midye dolma fiyatları" }
+    ]
+  },
+  {
+    slug: "kokorec-yanina-ne-gider",
+    title: "Kokoreç Yanına Ne Gider? Közleme, Turşu, Midye | Kokology Bursa",
+    description: "Kokoreç yanına ne gider, yanında ne yenir? Közlenmiş domates-biber, turşu, midye dolma ve pilav: kokorecin ağırlığını dengeleyen eşlikçiler ve sofra önerileri.",
+    h1: "Kokoreç yanına ne gider?",
+    ozet: "Közlenmiş domates-biber, turşu, midye dolma ve pilav: kokoreci dengeleyen eşlikçiler, pek yakışmayanlar ve kişi sayısına göre sofra önerileri.",
+    tarih: "2026-12-09",
+    etiket: "Sipariş rehberi",
+    okumaDakika: 4,
+    image: "/images/urun/kokology-kokorec-ekmek-arasi-bursa-nilufer-06.jpg",
+    alt: "Kokology kokoreç ekmek arası, yanında turşu ve şalgam — Bursa Nilüfer Ataevler",
+    bloklar: [
+      {tip: "paragraf", metin: "Kokorecin yanına ne içileceğini ayrı bir yazıda konuştuk: ayran mı, şalgam mı? Bu yazı tabağın geri kalanı için. Kokoreç tek başına da yeter ama iyi bir eşlikçi onu atıştırmalıktan sofraya çevirir."},
+      {tip: "baslik", metin: "Neden bir eşlikçi gerekir?"},
+      {tip: "paragraf", metin: "Kokoreç yoğun bir lezzettir: yağlı, baharatlı, ateş kokulu. Yanına gelen şeyin işi bu yoğunluğu dengelemektir. Üç yoldan biriyle yapar:"},
+      {tip: "liste", ogeler: ["Ekşilikle: Turşu ve limon yağı keser, ağızdaki ağırlığı alır.", "Tatlılıkla: Közlenmiş domates ve biberin hafif tatlılığı baharatı yumuşatır.", "Doygunlukla: Pilav ya da ekmek, kokoreci tam bir öğüne çevirir."]},
+      {tip: "baslik", metin: "Közlenmiş domates ve biber"},
+      {tip: "paragraf", metin: "Kokology'de ekmek arası kokorecin yanına közlenmiş domates ve biber gider. Sebzeyi kokorecin içine karıştırmıyoruz, yanına veriyoruz; çünkü sebzenin suyu kokorecin çıtırlığını alır. Ayrı gelince her lokmada ikisini istediğiniz oranda birleştirirsiniz."},
+      {tip: "baslik", metin: "Turşu"},
+      {tip: "paragraf", metin: "Turşu, kokorecin en eski ortaklarından biridir. Ekşiliği yağı keser, bir sonraki lokmayı ilki kadar iştahlı yapar. Turşuyu içmeyi sevenler için turşu suyu da kokoreçle sık eşleşen bir seçenek; bizde 90 ₺."},
+      {tip: "baslik", metin: "Midye dolma"},
+      {tip: "paragraf", metin: "Gece sofrasının klasik ikilisi. Limonlu midye, kokorecin ağırlığına karşı ferah kalır. 10'lu bir tabak (250 ₺) iki kişinin kokorecine yanında rahatça yeter. Kalabalıksanız 50'lik kova (1150 ₺) ortaya konur."},
+      {tip: "baslik", metin: "Pilav"},
+      {tip: "paragraf", metin: "Kokoreci masa yemeğine çevirmek isteyenler için. Porsiyon kokoreç (800 ₺), yanında pilav ve közlemeyle tabakta tam bir öğün olur. Tek tabakta ikisini birden isteyenler için Kokoreçli Pilav (470 ₺) var; kokoreç yemeyen arkadaşınız için Tavuklu Pilav (200 ₺)."},
+      {tip: "baslik", metin: "Yanına pek yakışmayanlar"},
+      {tip: "liste", ogeler: ["İkinci bir yağlı yiyecek: Kızartma gibi ağır bir eşlikçi, kokorecin ağırlığını ikiye katlar.", "Ketçap, mayonez gibi soslar: Kekik ve pul biberin kokusunu bastırır. Kokorecin tadının yarısı baharattadır.", "Kremalı, sütlü tatlılar hemen arkasından: Yağlı bir öğünün üstüne mideyi yorar."]},
+      {tip: "baslik", metin: "Kişi sayısına göre sofra önerileri"},
+      {tip: "liste", ogeler: ["Tek kişi: Yarım kokoreç (380 ₺), yanında közleme, bir ayran.", "İki kişi: Tam kokoreç (740 ₺) ortaya, 10'lu midye (250 ₺), ayran ve şalgam.", "Dört kişi: İki tam kokoreç, bir Kokoreçli Pilav (470 ₺) ve 50'lik midye kovası (1150 ₺).", "Kokoreç yemeyen varsa: Çeyrek köfte (200 ₺) ya da yarım sucuk (350 ₺) aynı ocaktan gelir."]},
+      {tip: "paragraf", metin: "Fiyatlar Nilüfer Ataevler dükkânı içindir; güncel liste her zaman menü sayfamızda."},
+      {tip: "alinti", metin: "Kokoreç tek başına da yeter; iyi bir eşlikçi onu sofraya çevirir."}
+    ],
+    ilgili: [
+      { href: "/blog/kokorec-yanina-ne-icilir", label: "Kokoreç yanına ne içilir?" },
+      { href: "/menu/kokorec", label: "Kokoreç fiyatları" },
+      { href: "/blog/kokorec-mi-kofte-mi-sucuk-mu", label: "Kokoreç mi, köfte mi, sucuk mu?" }
+    ]
+  },
+  {
+    slug: "ayakustu-kokorec-ekmek-arasi-kokorec",
+    title: "Ayaküstü Kokoreç: Ekmek Arası Kokoreç Rehberi | Kokology Bursa",
+    description: "Ayaküstü kokoreç nasıl yenir, hangi boy doyurur, ekmek arası kokoreç dağılmadan nasıl tutulur? Tezgâhta, yolda ya da arabada kokoreç yerken işe yarayan bilgiler.",
+    h1: "Ayaküstü kokoreç: ekmek arası kokoreç nasıl yenir?",
+    ozet: "Ayaküstüne hangi boy uygun, ekmek arası kokoreç dağılmadan nasıl yenir, arabada yerken nelere dikkat edilir ve beklemeden almanın yolu.",
+    tarih: "2026-12-16",
+    etiket: "Sipariş rehberi",
+    okumaDakika: 4,
+    image: "/images/urun/kokology-kokorec-ekmek-arasi-bursa-nilufer-03.jpg",
+    alt: "Kâğıda sarılı ekmek arası kokoreç, ayaküstü servis — Kokology Bursa Nilüfer Ataevler",
+    bloklar: [
+      {tip: "paragraf", metin: "Kokoreç aslında ayaküstü doğmuş bir yemek: bir ocak, bir tezgâh, sıcak ekmek ve birkaç dakika. Oturup yemenin de keyfi var ama çoğu kişi kokoreci yolda, işe giderken ya da gece eve dönerken alır. Bu yazı o birkaç dakikayı en iyi şekilde geçirmek için."},
+      {tip: "baslik", metin: "Ayaküstü kokoreç ne demek?"},
+      {tip: "paragraf", metin: "Masaya oturmadan, tezgâhtan alınıp ayakta ya da yolda yenen ekmek arası kokoreçtir. Sipariş anında şişten kesilir, doğranır, baharatlanır ve sıcak ekmeğin arasına girer. Hızlıdır, ama aceleye gelmiş bir yemek değildir; tadı en iyi olduğu an tezgâhtan çıktığı ilk dakikalardır."},
+      {tip: "baslik", metin: "Ayaküstüne hangi boy uygun?"},
+      {tip: "liste", ogeler: ["Çeyrek kokoreç (230 ₺): Tek elde rahat tutulur. Ara öğün, atıştırma.", "Yarım kokoreç (380 ₺): Bir öğün. Ayaküstü yenebilir ama iki elle tutmak gerekir.", "Üç çeyrek (580 ₺): İyi acıkmışlar için. Ayaküstü sınırında; arabada yemeye uygun değil.", "Tam ve porsiyon kokoreç: Ayaküstü için ağır. Oturarak ya da paylaşarak yemek daha keyifli."]},
+      {tip: "paragraf", metin: "Boyların tam karşılığını \"Çeyrek, yarım, tam kokoreç ne demek?\" yazımızda anlattık."},
+      {tip: "baslik", metin: "Ekmek arası kokoreç dağılmadan nasıl yenir?"},
+      {tip: "liste", ogeler: ["Kâğıdı çıkarmayın: Ekmeği kâğıdıyla tutun, yedikçe kâğıdı aşağı sıyırın.", "İlk lokmayı uçtan alın: Ortadan başlarsanız kokoreç yanlardan dökülür.", "Ekmeği hafif bastırın: Sıcak ekmek bastırınca kokoreci içinde tutar.", "Baharatı baştan söyleyin: Acı sevmiyorsanız \"az pul biber\" demek yeter; kekik ve pul biber servis anında eklenir.", "Peçeteyi iki tane alın: Biri eller, biri ağız için."]},
+      {tip: "baslik", metin: "Arabada ya da yolda yiyecekseniz"},
+      {tip: "paragraf", metin: "Kokoreç beklemeyi sevmez. Paketi kapalı tutarsanız ekmeğin içinde buhar birikir ve ekmek yumuşar; mümkünse ilk on dakika içinde yiyin. Arabada yiyecekseniz çeyrek ya da yarımı tercih edin, yanına kapaklı bir içecek alın. Ayran ya da şalgam kokorecin ağırlığını dengeler."},
+      {tip: "baslik", metin: "Ayaküstü mü, oturarak mı?"},
+      {tip: "paragraf", metin: "Kokology'de ikisi de var. Acelesi olan tezgâhtan alıp gidiyor; vakti olan içerideki oturma alanına ya da açık hava bölümüne geçiyor. Otopark ücretsiz, bu yüzden arabayla gelip ayaküstü almak da kolay. Yolunuz uzun değilse 0531 715 11 95'i arayıp siparişinizi önceden verirseniz geldiğinizde hazır olur."},
+      {tip: "paragraf", metin: "Adres: Yılmaz Akkılıç Cd. No:18/A, Ataevler, Nilüfer / Bursa. Her gün 11.00 ile 03.00 arası açığız."},
+      {tip: "alinti", metin: "En iyi kokoreç lokması, tezgâhtan çıktığı ilk dakikadadır."}
+    ],
+    ilgili: [
+      { href: "/blog/ceyrek-yarim-tam-kokorec-ne-demek", label: "Çeyrek, yarım, tam kokoreç ne demek?" },
+      { href: "/blog/kokorec-baharati-ve-ekmegi", label: "Kokoreç baharatı ve ekmeği" },
+      { href: "/blog/nilufer-ataevler-gece-acik-kokorec", label: "Nilüfer ve Ataevler'de gece açık kokoreç" }
+    ]
+  },
+  {
+    slug: "midye-siparis-kalabalik-sofra-rehberi",
+    title: "Bursa Midye Siparişi: Kalabalık Sofra Rehberi | Kokology Bursa",
+    description: "Bursa'da midye dolma siparişi nasıl verilir, kaç kişiye kaç midye, 50'lik kova kime yeter? Yılbaşı ve maç gecesi gibi kalabalık sofralar için midye ve kokoreç hesabı.",
+    h1: "Midye siparişi: kalabalık sofra için rehber",
+    ozet: "Midye dolma siparişi nasıl verilir, kaç kişiye kaç midye gerekir, kova mı tabak mı ve yılbaşı ya da maç gecesi için hazır sofra hesapları.",
+    tarih: "2026-12-23",
+    etiket: "Sipariş rehberi",
+    okumaDakika: 4,
+    image: "/images/urun/kokology-midye-dolma-bursa-nilufer-04.jpg",
+    alt: "Kalabalık sofra için midye dolma, limonla — Kokology Bursa Nilüfer Ataevler",
+    bloklar: [
+      {tip: "paragraf", metin: "Yılbaşı gecesi, maç akşamı ya da evde toplanan bir arkadaş grubu: sofraya midye gelecekse asıl soru \"kaç tane?\" olur. Az gelirse tartışma çıkar, çok gelirse midye beklemeye kalır ki midyenin en sevmediği şey beklemektir. Bu yazıda midye siparişini ve kalabalık sofra hesabını pratik şekilde topladık."},
+      {tip: "baslik", metin: "Midye siparişi nasıl verilir?"},
+      {tip: "liste", ogeler: ["Yemek uygulamaları: Trendyol Yemek ya da Yemeksepeti'nde \"Kokology\" diye aratın. Teslimat bölgesi ve süre adresinize göre görünür.", "Telefonla gel-al: 0531 715 11 95'i arayın, siparişinizi söyleyin, geldiğinizde hazır olsun.", "Dükkândan: Ataevler'deki tezgâhtan doğrudan alabilirsiniz. Otopark ücretsiz."]},
+      {tip: "paragraf", metin: "Uygulamadaki fiyatlar platform koşullarına göre dükkân fiyatından farklı olabilir. Aşağıdaki fiyatlar dükkân menüsüne göredir."},
+      {tip: "baslik", metin: "Kaç kişiye kaç midye?"},
+      {tip: "liste", ogeler: ["Midye yanında kokoreç ya da köfte varsa: kişi başı 5–6 tane yeterli.", "Midye atıştırmalık olarak tek başınaysa: kişi başı 8–10 tane.", "Midye öğünün kendisiyse: kişi başı 15–20 tane."]},
+      {tip: "paragraf", metin: "Bu sayılar genel alışkanlıklara göre; midyeyi çok seven biri varsa hesaba bir tabak ekleyin. Midyenin kalorisi ve bir öğünde kaç tane yendiği hakkında ayrı bir yazımız da var."},
+      {tip: "baslik", metin: "Kova mı, tabak mı?"},
+      {tip: "liste", ogeler: ["10'lu tabak: 250 ₺. İki kişinin kokorecine eşlik eder.", "50'lik kova: 1150 ₺. Beş tane 10'lu tabakla (1250 ₺) aynı sayıda midye, 100 ₺ daha hesaplı.", "Tane: 25 ₺. Tabağı tamamlamak ya da tadına bakmak için."]},
+      {tip: "paragraf", metin: "Kabaca hesap: kalabalık 6 kişiyi geçiyorsa ve yanında başka yemek de varsa bir kova yeter. Midye sofranın asıl yıldızıysa her 3 kişiye bir kova düşünün."},
+      {tip: "baslik", metin: "Kalabalık sofrada kokoreç hesabı"},
+      {tip: "liste", ogeler: ["Tam kokoreç (740 ₺) ortaya konduğunda iki kişiye yeter.", "Herkes kendi kokorecini istiyorsa çeyrek (230 ₺) ya da yarım (380 ₺) daha kolay paylaştırılır.", "Ekmeksiz, tabakta isteyenler için porsiyon kokoreç (800 ₺).", "Eve götürüp kendi sofranızda dilimlemek isterseniz şişte pişmiş kokoreci dilim dilim ya da kilo hesabıyla da satıyoruz; miktar ve fiyat için arayın."]},
+      {tip: "baslik", metin: "Hazır sofra hesapları"},
+      {tip: "liste", ogeler: ["4 kişilik maç gecesi: 2 tam kokoreç (1480 ₺) + 2 tabak 10'lu midye (500 ₺) + ayran ve şalgam.", "6 kişilik ev toplantısı: 3 tam kokoreç (2220 ₺) + 50'lik kova (1150 ₺) + 1 Kokoreçli Pilav (470 ₺).", "10 kişilik yılbaşı sofrası: 5 tam kokoreç (3700 ₺) + 2 kova midye (2300 ₺); kokoreç yemeyenler için köfte ya da Tavuklu Pilav (200 ₺)."]},
+      {tip: "baslik", metin: "Siparişi ne zaman vermeli?"},
+      {tip: "paragraf", metin: "Kalabalık siparişleri önceden telefonla bildirmenizi öneririz; özellikle yılbaşı gibi yoğun gecelerde hem uygulamalarda teslimat süresi uzayabilir hem de dükkân kalabalık olur. Özel günlerde çalışma saatleri değişebileceği için gelmeden önce aramak en sağlamı."},
+      {tip: "paragraf", metin: "Midye geldiğinde bekletmeyin: limonunu sıkın, sıcak ortamda saatlerce açıkta bırakmayın ve aynı akşam tüketin. Artan midyeyi ertesi güne saklamayı önermiyoruz."},
+      {tip: "alinti", metin: "Kalabalık sofrada midye tek tek sayılmaz; kova ortaya konur."}
+    ],
+    ilgili: [
+      { href: "/siparis", label: "Paket sipariş: Trendyol ve Yemeksepeti" },
+      { href: "/blog/midye-dolma-kac-kalori-kac-tane-yenir-fiyatlari", label: "Midye dolma kaç kalori, kaç tane yenir?" },
+      { href: "/blog/bursa-kokorec-siparis-paket-kokorec", label: "Bursa'da kokoreç siparişi" }
+    ]
+  },
+  {
+    slug: "kokorec-nasil-temizlenir-iyi-kokorec-nasil-anlasilir",
+    title: "Kokoreç Nasıl Temizlenir, İyisi Nasıl Anlaşılır? | Kokology Bursa",
+    description: "Kokoreç bağırsağı nasıl temizlenir, evde temizlenir mi? Temizlikten pişirmeye iyi kokoreci kötüsünden ayıran adımlar ve tezgâhta müşterinin bakabileceği işaretler.",
+    h1: "Kokoreç nasıl temizlenir, iyi kokoreç nasıl anlaşılır?",
+    ozet: "Bağırsağın temizlenmesi adım adım, evde yapılır mı, temizlikten sonra neler önemli ve tezgâhta iyi kokoreci gösteren işaretler.",
+    tarih: "2026-12-30",
+    etiket: "Temel bilgi",
+    okumaDakika: 5,
+    image: "/images/urun/kokology-yarim-atom-uykuluklu-kokorec-bursa-nilufer-01.jpg",
+    alt: "Odun ateşinde pişmiş, doğranmış kokoreç — Kokology Bursa Nilüfer Ataevler",
+    bloklar: [
+      {tip: "paragraf", metin: "Kokorecin itibarı temizlikle başlar. İnsanların aklındaki soru işaretlerinin çoğu \"bu iyi temizlenmiş mi?\" sorusundan gelir. \"Kokoreç sağlıklı mı?\" yazımızda konuya kısaca değinmiştik; burada temizliğin nasıl yapıldığını ve dışarıda yerken iyi kokoreci nasıl anlayabileceğinizi adım adım anlatıyoruz."},
+      {tip: "not", metin: "Bu yazı genel bilgi içindir. Evde hazırlık yapacaksanız kokoreç malzemesini güvenilir, kayıtlı bir kasaptan alın."},
+      {tip: "baslik", metin: "Kokoreç neyden yapılır, kısaca"},
+      {tip: "paragraf", metin: "Kokoreç, kuzu bağırsağının şişe sarılıp ateşte uzun süre çevrilerek pişirilmesiyle yapılır. Hangi hayvanın hangi kısmının kullanıldığını \"Kokoreç hangi hayvandan yapılır?\" yazımızda ayrıntılı anlattık. Temizliğin konusu, şişe sarılan bu ince bağırsaktır."},
+      {tip: "baslik", metin: "Kokoreç bağırsağı nasıl temizlenir?"},
+      {tip: "paragraf", metin: "Ustadan ustaya küçük farklar olsa da temel adımlar aynıdır:"},
+      {tip: "liste", ogeler: ["Ters çevirme: İnce bağırsak ince bir çubuk ya da şiş yardımıyla ters çevrilir, iç yüzey dışa gelir.", "Ayıklama: İçte kalan kalıntılar ve fazla yağ elle, sabırla sıyrılır.", "Yıkama: Bol, akan suyla defalarca yıkanır. Bu aşamada acele etmek sonradan telafi edilemez.", "Bekletme: Birçok usta bağırsağı tuzlu, sirkeli ya da limonlu suda bir süre bekletip yeniden durular. Amaç kalan kokuyu ve kalıntıyı almaktır.", "Kontrol: Su berrak akana ve keskin koku tamamen gidene kadar işlem tekrarlanır.", "Soğukta saklama: Temizlenen bağırsak şişe sarılana kadar soğukta tutulur."]},
+      {tip: "baslik", metin: "Evde kokoreç temizlenir mi?"},
+      {tip: "paragraf", metin: "Temizlenir ama zahmetli bir iştir ve mutfakta dikkat ister. Çiğ bağırsakla çalışılan tezgâh, bıçak ve kaplar diğer yiyeceklerden ayrı tutulmalı, iş bitince sıcak su ve deterjanla iyice temizlenmelidir. Çoğu kişi bu yüzden kasaptan temizlenmiş hâlde almayı tercih eder. Evde pişirmeyle ilgili ipuçlarını \"Evde kokoreç nasıl pişirilir?\" yazımızda bulabilirsiniz."},
+      {tip: "baslik", metin: "Temizlik tek başına yetmez"},
+      {tip: "paragraf", metin: "İyi temizlenmiş bağırsak, iyi kokorecin yalnızca ilk adımıdır. Ardından şişe sıkı ve düzgün sarılması, ocağa girene kadar soğukta beklemesi ve ateşte yeterince uzun çevrilmesi gerekir. Kokoreç saatlerce, dışı kızarıp içi tamamen pişene kadar döner; çok harlı ateşte dışı yanar içi çiğ kalır, ölü ateşte kurur. Aradaki dengeyi kurmak ustanın işidir."},
+      {tip: "baslik", metin: "Tezgâhta iyi kokoreç nasıl anlaşılır?"},
+      {tip: "liste", ogeler: ["Koku: İyi kokoreç ateş ve baharat kokar. Ağır, ekşi ya da keskin bir koku kötü işaret.", "Görünür ocak: Ateşini ve şişini saklamayan tezgâh, ne pişirdiğini de saklamıyordur.", "Sipariş anında doğrama: Kokoreç önceden doğranıp bekletilmemeli; siz söyleyince şişten kesilmeli.", "Kesit: Doğranan parçaların dışı kızarmış, içi pişmiş olmalı. Lastik gibi sert ya da pembe, sulu parça olmamalı.", "Tezgâhın düzeni: Tahta, satır ve tezgâh göz önünde ve temiz olmalı.", "Sürüm: Kalabalık tezgâhta şiş hızlı tükenir, kokoreç beklemez."]},
+      {tip: "baslik", metin: "Bizde nasıl?"},
+      {tip: "paragraf", metin: "Kokology'de kokoreç odun ateşinde çevrilir, ocak göz önündedir. Sipariş verdiğinizde şişten kesilir, tezgâhta doğranır; kekik ve pul biber o anda eklenir ve kokoreç sıcak ekmekle gelir. Merak ettiğiniz bir şey olursa tezgâhtaki ustaya sormaktan çekinmeyin. Ataevler'de, her gün 11.00 ile 03.00 arası açığız."},
+      {tip: "alinti", metin: "Kokorecin tadı ateşte pişer, güveni temizlikte."}
+    ],
+    ilgili: [
+      { href: "/blog/kokorec-saglikli-mi", label: "Kokoreç sağlıklı mı?" },
+      { href: "/blog/kokorec-nedir-nasil-yapilir", label: "Kokoreç nedir, nasıl yapılır?" },
+      { href: "/blog/kokorec-hangi-hayvandan-yapilir", label: "Kokoreç hangi hayvandan yapılır?" }
+    ]
   }
 ];
 
@@ -1694,7 +1872,10 @@ export const blogSayfa = {
   bosMesaj: "Henüz yazı yok.",
 };
 
-export const yaziSluglari = yazilar.map((y) => y.slug);
+/** Derlemede önceden üretilecek yazılar; ileri tarihliler kendi günlerinde istekle üretilir. */
+export const yaziSluglari = yazilar
+  .filter((y) => yayinTarihiGeldi(y.tarih))
+  .map((y) => y.slug);
 
 export function yaziBul(slug: string) {
   return yazilar.find((y) => y.slug === slug) ?? null;

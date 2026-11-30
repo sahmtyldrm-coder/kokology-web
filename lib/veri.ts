@@ -7,6 +7,7 @@ import {
   culture as varsayilanCulture,
 } from "@/content/tr";
 import { yazilar as varsayilanBlog, type Blok } from "@/content/blog";
+import { yayinTarihiGeldi } from "@/lib/yayin";
 
 /**
  * VERİ KATMANI — sitenin içeriği nereden okuduğu.
@@ -261,7 +262,7 @@ export type BlogYazi = {
 
 /** Dosyalardaki yazıları veri katmanının şekline çevirir. */
 function varsayilanYazilar(): BlogYazi[] {
-  return varsayilanBlog.map((y) => ({
+  return varsayilanBlog.filter((y) => yayinTarihiGeldi(y.tarih)).map((y) => ({
     slug: y.slug,
     baslik: y.h1,
     seoBaslik: y.title,
@@ -292,7 +293,8 @@ async function yazilarOku(): Promise<BlogYazi[]> {
 
   if (error || !data || data.length === 0) return varsayilanYazilar();
 
-  return data.map((y) => ({
+  // İleri tarihli yazılar kendi günlerine kadar gizli kalır (bkz. lib/yayin.ts).
+  return data.filter((y) => yayinTarihiGeldi(y.yayin_tarihi)).map((y) => ({
     slug: y.slug,
     baslik: y.baslik,
     seoBaslik: y.seo_baslik || y.baslik,
