@@ -225,3 +225,23 @@ html[data-yilbasi] .yb-gizle {
 html[data-yilbasi] .yb-satir-araligi {
   row-gap: 3.75rem;
 }
+
+/* Şeffaf üst çubuk açık zemin üstündeyken (bkz. Nav, data-acik-zemin) */
+header[data-zemin="acik"] {
+  text-shadow: none !important;
+  background-image: linear-gradient(to bottom, rgb(236 224 196 / 0.75), transparent) !important;
+}
+header[data-zemin="acik"] a,
+header[data-zemin="acik"] nav a {
+  color: #2b1d12 !important;
+}
+header[data-zemin="acik"] a:hover {
+  color: #7a1a1e !important;
+}
+header[data-zemin="acik"] nav a[href="/menu"]:last-child {
+  border-color: #7a1a1e !important;
+  color: #7a1a1e !important;
+}
+header[data-zemin="acik"] button span span {
+  background-color: #2b1d12 !important;
+}

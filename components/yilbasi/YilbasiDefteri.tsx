@@ -17,6 +17,7 @@ export function YilbasiDefteri() {
   return (
     <section
       aria-labelledby="yilbasi-defteri"
+      data-acik-zemin
       className="parsomen relative overflow-hidden px-5 py-20 text-[#2b1d12] sm:px-8 md:py-28 lg:px-12"
     >
       {/* Sayfanın kenarlarındaki eski kâğıt gölgesi */}

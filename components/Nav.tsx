@@ -45,11 +45,20 @@ function NavLink({
 export function Nav() {
   const { isletme } = useIsletme();
   const [scrolled, setScrolled] = useState(false);
+  // Şeffaf çubuğun altında açık renkli bir bölüm (ör. yılbaşı parşömeni)
+  // varsa yazılar koyu mürekkebe döner — yoksa krem üstünde krem kalırdı.
+  const [acikZemin, setAcikZemin] = useState(false);
   const [open, setOpen] = useState(false);
   const reduced = useReducedMotion();
   const { scrollY } = useScroll();
 
-  useMotionValueEvent(scrollY, "change", (y) => setScrolled(y > 80));
+  useMotionValueEvent(scrollY, "change", (y) => {
+    setScrolled(y > 80);
+    const el = document.elementsFromPoint(window.innerWidth / 2, 90).find(
+      (e) => !e.closest("header") && e.tagName !== "CANVAS",
+    );
+    setAcikZemin(!!el?.closest("[data-acik-zemin]"));
+  });
 
   // Katman açıkken arka plan kaymasın, Escape kapatsın
   useEffect(() => {
@@ -71,10 +80,15 @@ export function Nav() {
   return (
     <>
       <header
+        data-zemin={scrolled && !open && acikZemin ? "acik" : undefined}
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          scrolled || open
+          open
             ? "border-b border-bone/10 bg-charcoal/92 backdrop-blur-md"
-            : "border-b border-transparent"
+            : scrolled
+              ? /* Kaydırınca düz siyah bant yok: şeffaf, yalnızca yazıların
+                   okunması için üstten hafif bir gölge erir. */
+                "border-b border-transparent bg-gradient-to-b bg-no-repeat from-charcoal/55 to-transparent [text-shadow:0_1px_8px_rgb(0_0_0/0.7)]"
+              : "border-b border-transparent"
         }`}
       >
         <YilbasiSerit />
