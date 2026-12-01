@@ -8,7 +8,8 @@ import { Footer } from "@/components/Footer";
 import { MenuSections } from "@/components/MenuSections";
 import { MenuKategoriGrid } from "@/components/MenuKategoriGrid";
 import { Reveal } from "@/components/Reveal";
-import { YilbasiSofraNotu } from "@/components/YilbasiSusleri";
+import { MenuYilbasiNotu } from "@/components/YilbasiSusleri";
+import { yilbasiAktif } from "@/lib/yilbasi";
 import { menu, a11y, business } from "@/content/tr";
 import { isletmeGetir } from "@/lib/veri";
 import { menuPage } from "@/content/menu-page";
@@ -66,7 +67,7 @@ export default async function MenuPage() {
               <p className="mt-6 max-w-[62ch] font-serif text-lg leading-relaxed text-bone/70 italic">
                 {menuPage.lead}
               </p>
-              <YilbasiSofraNotu className="mt-8 max-w-3xl" />
+              {yilbasiAktif() && <MenuYilbasiNotu className="mt-10 max-w-4xl" />}
             </Reveal>
           </div>
         </section>

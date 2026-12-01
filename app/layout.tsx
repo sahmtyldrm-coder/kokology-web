@@ -1,4 +1,5 @@
-import { yilbasiBetigi } from "@/lib/yilbasi";
+import { yilbasiBetigi, yilbasiAktif } from "@/lib/yilbasi";
+import { KarYagisi } from "@/components/yilbasi/KarYagisi";
 import type { Metadata, Viewport } from "next";
 import { Anton, Fraunces, Hanken_Grotesk, Caveat } from "next/font/google";
 import { business, seo, a11y, hero } from "@/content/tr";
@@ -163,6 +164,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
         </a>
 
         <IsletmeSaglayici deger={{ isletme, saatler }}>{children}</IsletmeSaglayici>
+
+        {/* Yılbaşı karı — lib/yilbasi.ts */}
+        {yilbasiAktif() && <KarYagisi />}
 
         <script
           type="application/ld+json"

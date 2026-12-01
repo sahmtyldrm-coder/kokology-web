@@ -3,11 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { hero, nav, findUs } from "@/content/tr";
 import { useIsletme } from "@/components/IsletmeSaglayici";
 import { anaAksiyon, type Saat } from "@/lib/veri";
-import { YilbasiKivilcim } from "@/components/YilbasiSusleri";
 import { YILBASI } from "@/lib/yilbasi";
 import { getOpenState, formatTime, type OpenState } from "@/lib/hours";
 
@@ -21,7 +20,7 @@ import { getOpenState, formatTime, type OpenState } from "@/lib/hours";
  * Metin bloğu sola, koyu çini duvarın önüne oturur; duvar resmi sağda kalır.
  * Böylece hem okunabilirlik hem de görselin kompozisyonu korunur.
  */
-export function Hero() {
+export function Hero({ yilbasi = false }: { yilbasi?: boolean }) {
   const reduced = useReducedMotion();
   const ref = useRef<HTMLElement>(null);
   const { isletme, saatler } = useIsletme();
@@ -42,6 +41,9 @@ export function Hero() {
       ref={ref}
       className="grain relative flex min-h-[100svh] flex-col justify-end overflow-hidden"
     >
+      {yilbasi ? (
+        <YilbasiArkaPlan reduced={!!reduced} imageY={imageY} />
+      ) : (
       <motion.div
         className="absolute inset-0 -z-20"
         style={reduced ? undefined : { y: imageY }}
@@ -62,6 +64,7 @@ export function Hero() {
           className="scale-105 object-cover object-[40%_center] sm:object-[58%_center]"
         />
       </motion.div>
+      )}
 
       {/*
         Perdeleme dengesi: sol taraf metnin okunması için koyulaşır ama
@@ -78,10 +81,26 @@ export function Hero() {
       />
       <div
         aria-hidden
-        className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent"
+        className={`absolute bottom-0 -z-10 bg-gradient-to-t from-charcoal to-transparent ${
+          yilbasi
+            ? "inset-x-0 h-1/4 via-charcoal/40 md:right-1/2"
+            : "inset-x-0 h-3/5 via-charcoal/85"
+        }`}
       />
+      {yilbasi && (
+        <Image
+          src="/images/yilbasi/kokology-tabela.png"
+          alt=""
+          aria-hidden
+          width={775}
+          height={315}
+          className="pointer-events-none absolute top-[17%] -z-[5] left-[4.5%] hidden w-[min(24vw,360px)] -rotate-2 drop-shadow-[0_6px_18px_rgba(0,0,0,0.6)] lg:block"
+        />
+      )}
+      {yilbasi && (
+        <div aria-hidden className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent md:hidden" />
+      )}
       <div aria-hidden className="ember-glow absolute inset-x-0 bottom-0 -z-10 h-1/3" />
-      <YilbasiKivilcim />
 
       <motion.div
         style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
@@ -217,5 +236,41 @@ function TrustIcon({ name }: { name: string }) {
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden className={common}>
       <path d="M3 3h18v18H3V3zm5 4v10h2.6v-3.2h2.1a3.4 3.4 0 100-6.8H8zm2.6 2.2h1.9a1.2 1.2 0 010 2.4h-1.9V9.2z" />
     </svg>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Yılbaşı sahnesi (lib/yilbasi.ts): Noel Baba kıyafetli Leonardo, ışıklı karlı
+ * sokak. Görsel dikey (9:16); masaüstünde sağ yarıya oturur, sol taraf koyu
+ * zemine erir — metin oraya gelir. Mobilde tam ekran, yüz üstte kalır.
+ * Marka tabelası Aralık reklam serisindekiyle aynı kesim.
+ */
+function YilbasiArkaPlan({
+  reduced,
+  imageY,
+}: {
+  reduced: boolean;
+  imageY: MotionValue<string>;
+}) {
+  return (
+    <motion.div className="absolute inset-0 -z-20 bg-charcoal" style={reduced ? undefined : { y: imageY }}>
+      <div className="absolute inset-y-0 right-0 w-full md:w-[58%] lg:w-[50%]">
+        <Image
+          src="/images/yilbasi/kokology-yilbasi-leonardo-sokak.jpg"
+          alt="Noel Baba kıyafetli Leonardo, elinde kokoreç, ışıklı karlı yılbaşı sokağını gösteriyor"
+          fill
+          priority
+          fetchPriority="high"
+          sizes="(min-width: 768px) 60vw, 100vw"
+          quality={82}
+          className="object-cover object-[50%_18%] md:object-[50%_42%]"
+        />
+        {/* Sol kenar zemine erir */}
+        <div aria-hidden className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-charcoal to-transparent md:block" />
+      </div>
+
+    </motion.div>
   );
 }

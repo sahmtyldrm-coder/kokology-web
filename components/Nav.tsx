@@ -6,7 +6,7 @@ import { motion, useScroll, useMotionValueEvent, useReducedMotion } from "motion
 import { nav } from "@/content/tr";
 import { useIsletme } from "@/components/IsletmeSaglayici";
 import { Wordmark } from "@/components/Wordmark";
-import { YilbasiSerit, YilbasiYildiz } from "@/components/YilbasiSusleri";
+import { YilbasiSerit } from "@/components/YilbasiSusleri";
 
 /**
  * Bağlantı türünü hedefe göre seçer: sayfa içi çapalar (#) normal <a> ile
@@ -82,10 +82,9 @@ export function Nav() {
           <Link
             href="/"
             aria-label={nav.brandHome}
-            className="relative transition-colors hover:text-brass"
+            className="transition-colors hover:text-brass"
           >
             <Wordmark className="text-xl sm:text-2xl" />
-            <YilbasiYildiz />
           </Link>
 
           {/* Masaüstü bağlantıları */}

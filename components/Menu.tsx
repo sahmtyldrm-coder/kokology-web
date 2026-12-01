@@ -3,7 +3,6 @@ import Link from "next/link";
 import { menu, a11y } from "@/content/tr";
 import { Reveal, RevealGroup, RevealItem, WipeText } from "@/components/Reveal";
 import { MenuSections } from "@/components/MenuSections";
-import { YilbasiSofraNotu } from "@/components/YilbasiSusleri";
 
 /**
  * Bölüm 3 — Izgara. İştah motoru.
@@ -78,7 +77,6 @@ export function Menu() {
 
         {/* Tam menü */}
         <Reveal className="mt-20 block border-t border-bone/10 pt-14">
-          <YilbasiSofraNotu className="mb-12 max-w-3xl" />
           <MenuSections />
           <p className="mt-10 font-sans text-sm text-bone/40">{menu.priceNote}</p>
         </Reveal>
