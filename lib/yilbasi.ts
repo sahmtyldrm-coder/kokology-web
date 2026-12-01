@@ -19,6 +19,8 @@ export const YILBASI = {
   YENI_YIL: "2027-01-01T00:00:00+03:00",
   serit: { kisa: "31 Aralık'ta da açığız", uzun: "Yeni yıl sofrası ocaktan kurulur" },
   witty: "Yeni yıla kokoreçle girilir.",
+  /** Hero "kapınızı biz çalalım" sahnesindeki el yazısı satır. */
+  kapiWitty: "Havalar soğuk, kapınızı biz çalalım.",
 } as const;
 
 export function yilbasiAktif(simdi = Date.now()): boolean {
@@ -56,9 +58,9 @@ export const DEFTER_SAYFALARI = [
     baslik: "Kapınızı biz çalalım",
     not: "Havalar soğuk. Sıcak kokoreç kapınıza gelsin.",
     kenarNotu: "Yemeksepeti · Trendyol Go",
-    gorsel: "/images/yilbasi/kokology-yilbasi-leonardo-kapi.jpg",
-    alt: "Noel Baba kıyafetli Leonardo karlı bir gecede kapıyı çalıyor, elinde dumanı tüten kese kâğıdı",
-    odak: "55% 35%",
+    gorsel: "/images/yilbasi/kokology-yilbasi-leonardo-kapi-paketli.jpg",
+    alt: "Noel Baba kıyafetli Leonardo karlı bir gecede kapıyı çalıyor, elindeki Kokology baskılı kese kâğıdından duman tütüyor",
+    odak: "50% 52%",
     aksiyon: { metin: "Sipariş ver", href: "/siparis", olcum: undefined },
   },
 ] as const;
