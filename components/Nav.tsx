@@ -6,6 +6,7 @@ import { motion, useScroll, useMotionValueEvent, useReducedMotion } from "motion
 import { nav } from "@/content/tr";
 import { useIsletme } from "@/components/IsletmeSaglayici";
 import { Wordmark } from "@/components/Wordmark";
+import { YilbasiSerit, YilbasiYildiz } from "@/components/YilbasiSusleri";
 
 /**
  * Bağlantı türünü hedefe göre seçer: sayfa içi çapalar (#) normal <a> ile
@@ -76,13 +77,15 @@ export function Nav() {
             : "border-b border-transparent"
         }`}
       >
+        <YilbasiSerit />
         <div className="mx-auto flex h-16 w-full max-w-[1400px] items-center justify-between px-5 sm:h-18 sm:px-8 lg:px-12">
           <Link
             href="/"
             aria-label={nav.brandHome}
-            className="transition-colors hover:text-brass"
+            className="relative transition-colors hover:text-brass"
           >
             <Wordmark className="text-xl sm:text-2xl" />
+            <YilbasiYildiz />
           </Link>
 
           {/* Masaüstü bağlantıları */}

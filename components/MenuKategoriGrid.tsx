@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { menuGetir } from "@/lib/veri";
 import { kategoriler } from "@/content/kategoriler";
+import { YilbasiKurdele } from "@/components/YilbasiSusleri";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 /**
@@ -44,6 +45,7 @@ export async function MenuKategoriGrid() {
                     quality={80}
                     className="object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.06]"
                   />
+                  <YilbasiKurdele />
                   <div
                     aria-hidden
                     className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-charcoal via-charcoal/45 to-transparent"

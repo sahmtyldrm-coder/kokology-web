@@ -165,3 +165,62 @@
 html[data-cerez="karar"] [data-cerez-bandi] {
   display: none;
 }
+
+/* --------------------------------------------------------------------------
+   Yılbaşı teması — yalnızca <html data-yilbasi> varken görünür (lib/yilbasi.ts).
+   Kar yerine ocaktan yükselen pirinç kıvılcımlar: marka ateş/kömür dilinde.
+   -------------------------------------------------------------------------- */
+.yb-goster {
+  display: none;
+}
+html[data-yilbasi] .yb-goster {
+  display: revert;
+}
+html[data-yilbasi] .yb-goster-flex {
+  display: flex;
+}
+html[data-yilbasi] .yb-gizle {
+  display: none;
+}
+
+.yb-kivilcim span {
+  position: absolute;
+  bottom: -2%;
+  width: var(--b, 3px);
+  height: var(--b, 3px);
+  border-radius: 9999px;
+  background: radial-gradient(circle, #ffe3a3 0%, var(--color-brass) 45%, transparent 75%);
+  box-shadow: 0 0 6px 1px color-mix(in oklab, var(--color-brass) 70%, transparent);
+  opacity: 0;
+  animation: yb-yuksel var(--s, 9s) linear var(--g, 0s) infinite;
+  will-change: transform, opacity;
+}
+@keyframes yb-yuksel {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  10% { opacity: 0.9; }
+  60% { opacity: 0.55; }
+  100% { transform: translate3d(var(--x, 20px), -85svh, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yb-kivilcim { display: none !important; }
+}
+
+/* Menü kartı köşesindeki pirinç kurdele */
+.yb-kurdele {
+  position: absolute;
+  top: 14px;
+  right: -34px;
+  width: 130px;
+  rotate: 45deg;
+  padding: 3px 0;
+  text-align: center;
+  background: linear-gradient(90deg, #a87d27, var(--color-brass) 50%, #a87d27);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  box-shadow: 0 2px 8px -2px rgb(0 0 0 / 0.6);
+  pointer-events: none;
+}

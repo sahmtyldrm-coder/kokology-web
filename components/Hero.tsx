@@ -7,6 +7,8 @@ import { motion, useReducedMotion, useScroll, useTransform } from "motion/react"
 import { hero, nav, findUs } from "@/content/tr";
 import { useIsletme } from "@/components/IsletmeSaglayici";
 import { anaAksiyon, type Saat } from "@/lib/veri";
+import { YilbasiKivilcim } from "@/components/YilbasiSusleri";
+import { YILBASI } from "@/lib/yilbasi";
 import { getOpenState, formatTime, type OpenState } from "@/lib/hours";
 
 /**
@@ -79,6 +81,7 @@ export function Hero() {
         className="absolute inset-x-0 bottom-0 -z-10 h-3/5 bg-gradient-to-t from-charcoal via-charcoal/85 to-transparent"
       />
       <div aria-hidden className="ember-glow absolute inset-x-0 bottom-0 -z-10 h-1/3" />
+      <YilbasiKivilcim />
 
       <motion.div
         style={reduced ? undefined : { y: contentY, opacity: contentOpacity }}
@@ -102,7 +105,8 @@ export function Hero() {
         </h1>
 
         <p className="font-hand mt-5 text-2xl text-brass sm:text-3xl">
-          {hero.witty}
+          <span className="yb-gizle">{hero.witty}</span>
+          <span className="yb-goster">{YILBASI.witty}</span>
         </p>
 
         {/* Aksiyonlar — kırmızı yalnızca tek ateşleme aksiyonunda */}

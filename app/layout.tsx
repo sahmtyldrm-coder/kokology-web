@@ -1,3 +1,4 @@
+import { yilbasiBetigi } from "@/lib/yilbasi";
 import type { Metadata, Viewport } from "next";
 import { Anton, Fraunces, Hanken_Grotesk, Caveat } from "next/font/google";
 import { business, seo, a11y, hero } from "@/content/tr";
@@ -137,18 +138,22 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       // hidrasyonda fark olarak görmesin.
       suppressHydrationWarning
     >
-      {takipVar && (
-        <head>
-          {/* Çerez bandı statik HTML'de geliyor (bkz. OnayVePikseller). Daha
-              önce karar vermiş ziyaretçide bant, ilk boyamadan ÖNCE CSS ile
-              gizlenir — yanıp sönmez. Çerez adı lib/onay.ts ile aynı. */}
+      <head>
+        {/* Yılbaşı teması: süre dolduysa açılmaz (lib/yilbasi.ts) */}
+        {yilbasiBetigi && (
+          <script dangerouslySetInnerHTML={{ __html: yilbasiBetigi }} />
+        )}
+        {/* Çerez bandı statik HTML'de geliyor (bkz. OnayVePikseller). Daha
+            önce karar vermiş ziyaretçide bant, ilk boyamadan ÖNCE CSS ile
+            gizlenir — yanıp sönmez. Çerez adı lib/onay.ts ile aynı. */}
+        {takipVar && (
           <script
             dangerouslySetInnerHTML={{
               __html: `try{if(/(?:^|;\\s*)${ONAY_CEREZI}=(kabul|ret)/.test(document.cookie))document.documentElement.setAttribute("data-cerez","karar")}catch(e){}`,
             }}
           />
-        </head>
-      )}
+        )}
+      </head>
       <body className="min-h-full bg-charcoal text-bone flex flex-col overflow-x-hidden">
         <a
           href="#icerik"
