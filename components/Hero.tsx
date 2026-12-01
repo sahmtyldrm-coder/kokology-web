@@ -303,7 +303,7 @@ function YilbasiArkaPlan({
           quality={82}
           /* Paket ve üstündeki yazı (logo, "Hemen ara, sıcak gelsin", numara)
              kadrajın ortasında kalsın diye hafif yakınlaştırma, odak pakette. */
-          className="origin-[62%_60%] scale-[1.12] object-cover object-[50%_50%]"
+          className="object-cover object-[50%_44%]"
         />
         {/* Sol kenar zemine erir */}
         <div aria-hidden className="absolute inset-y-0 left-0 hidden w-2/5 bg-gradient-to-r from-charcoal to-transparent md:block" />

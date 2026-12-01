@@ -79,3 +79,67 @@ export function MenuYilbasiNotu({ className = "" }: { className?: string }) {
     </aside>
   );
 }
+
+/**
+ * Kategori kartının sol üst köşesine takılmış Noel şapkası. Kadife kırmızı,
+ * kürk bant ve ponpon — Leonardo-Noel Baba görsellerindeki şapkanın renkleri.
+ * Kapsayıcı `relative` olmalı.
+ */
+export function NoelSapkasi({ id }: { id: string }) {
+  const k = `sapka-${id}`;
+  return (
+    <svg
+      aria-hidden
+      viewBox="0 0 130 104"
+      className="yb-goster pointer-events-none absolute -top-11 -left-6 z-10 w-[5.5rem] -rotate-[16deg] drop-shadow-[0_6px_6px_rgba(0,0,0,0.55)] sm:w-24"
+    >
+      <defs>
+        <linearGradient id={`${k}-kadife`} x1="0" y1="1" x2="1" y2="0">
+          <stop offset="0" stopColor="#5e0a10" />
+          <stop offset="0.45" stopColor="#a3141d" />
+          <stop offset="0.7" stopColor="#c62530" />
+          <stop offset="1" stopColor="#7d0e15" />
+        </linearGradient>
+        <linearGradient id={`${k}-kurk`} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#fffaf0" />
+          <stop offset="0.6" stopColor="#efe6d4" />
+          <stop offset="1" stopColor="#c9bca3" />
+        </linearGradient>
+        <radialGradient id={`${k}-ponpon`} cx="0.38" cy="0.35" r="0.7">
+          <stop offset="0" stopColor="#ffffff" />
+          <stop offset="0.65" stopColor="#ece2cf" />
+          <stop offset="1" stopColor="#bfb196" />
+        </radialGradient>
+      </defs>
+      {/* Gövde: yukarı çıkıp sağa sarkan uç */}
+      <path
+        d="M16 76 C 20 44, 40 18, 72 12 C 96 8, 114 18, 116 40 C 108 32, 98 30, 90 36 C 82 44, 88 58, 100 70 Z"
+        fill={`url(#${k}-kadife)`}
+      />
+      {/* Kadife kıvrım ışığı */}
+      <path
+        d="M34 62 C 40 40, 54 24, 74 19"
+        stroke="#e0505a"
+        strokeOpacity="0.45"
+        strokeWidth="3"
+        strokeLinecap="round"
+        fill="none"
+      />
+      <path d="M88 38 C 82 46, 86 58, 96 68" stroke="#3d060a" strokeOpacity="0.4" strokeWidth="3" fill="none" />
+      {/* Kürk bant */}
+      <path
+        d="M8 74 C 30 64, 74 60, 106 66 C 112 72, 111 84, 106 90 C 76 84, 34 86, 11 96 C 4 90, 3 80, 8 74 Z"
+        fill={`url(#${k}-kurk)`}
+      />
+      <path
+        d="M14 80 q4 -3 8 0 q4 -3 8 0 q4 -3 8 -1 q4 -3 8 -1 q4 -3 8 -1 q4 -2 8 -1 q4 -2 8 0 q4 -2 8 0 q4 -2 8 1 q3 -1 6 2"
+        stroke="#d8ccb4"
+        strokeWidth="1.4"
+        fill="none"
+        strokeLinecap="round"
+      />
+      {/* Ponpon */}
+      <circle cx="116" cy="42" r="11" fill={`url(#${k}-ponpon)`} />
+    </svg>
+  );
+}

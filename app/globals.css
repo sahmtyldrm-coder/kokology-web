@@ -220,3 +220,8 @@ html[data-yilbasi] .yb-gizle {
   pointer-events: none;
   filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.35));
 }
+
+/* Noel şapkası kartın üstüne taştığı için tema açıkken satır arası açılır */
+html[data-yilbasi] .yb-satir-araligi {
+  row-gap: 3.75rem;
+}
