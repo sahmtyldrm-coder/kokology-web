@@ -10,6 +10,8 @@ import { Culture } from "@/components/Culture";
 import { Faq } from "@/components/Faq";
 import { FindUs } from "@/components/FindUs";
 import { Footer } from "@/components/Footer";
+import { YilbasiDefteri } from "@/components/yilbasi/YilbasiDefteri";
+import { yilbasiAktif } from "@/lib/yilbasi";
 import { a11y } from "@/content/tr";
 import { homeSchema, jsonLdString } from "@/lib/schema";
 
@@ -18,13 +20,15 @@ import { homeSchema, jsonLdString } from "@/lib/schema";
  * Sokaktan kapıya, ateşe, kültüre, masaya: bölüm sırası bu yolculuğu izler.
  */
 export default async function Home() {
+  const yilbasi = yilbasiAktif();
   return (
     <>
       <ScrollProgress />
       <Nav />
 
       <main id="icerik" aria-label={a11y.mainLandmark} className="flex-1">
-        <Hero />
+        <Hero yilbasi={yilbasi} />
+        {yilbasi && <YilbasiDefteri />}
         <Manifesto />
         <Menu />
         <Space />

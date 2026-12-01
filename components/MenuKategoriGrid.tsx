@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { menuGetir } from "@/lib/veri";
 import { kategoriler } from "@/content/kategoriler";
+import { KartKari, NoelSapkasi } from "@/components/YilbasiSusleri";
 import { RevealGroup, RevealItem } from "@/components/Reveal";
 
 /**
@@ -22,7 +23,7 @@ export async function MenuKategoriGrid() {
     <RevealGroup
       as="ul"
       stagger={0.06}
-      className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
+      className="yb-satir-araligi grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
     >
       {kategoriler.map((k) => {
         const section = bolumler.find((s) => s.id === k.slug);
@@ -34,7 +35,9 @@ export async function MenuKategoriGrid() {
         return (
           <RevealItem as="li" key={k.slug} scale className="group">
             <Link href={`/menu/${k.slug}`} className="block">
-              <article>
+              <article className="relative">
+                <KartKari />
+                <NoelSapkasi id={k.slug} />
                 <div className="grain relative aspect-[4/3] overflow-hidden rounded-sm bg-soot">
                   <Image
                     src={k.image}
