@@ -123,8 +123,7 @@ export function Hero({ yilbasi = false }: { yilbasi?: boolean }) {
         </h1>
 
         <p className="font-hand mt-5 text-2xl text-brass sm:text-3xl">
-          <span className="yb-gizle">{hero.witty}</span>
-          <span className="yb-goster">{yilbasi ? YILBASI.kapiWitty : YILBASI.witty}</span>
+          {yilbasi ? YILBASI.kapiWitty : hero.witty}
         </p>
 
         {yilbasi ? (
@@ -323,7 +322,7 @@ const KAPI_ALT =
  */
 function YilbasiMobilSahne() {
   return (
-    <div className="relative mt-24 -mb-16 aspect-[4/5] w-full overflow-hidden md:hidden">
+    <div className="relative -mb-24 h-[64svh] min-h-[420px] w-full overflow-hidden md:hidden">
       <Image
         src={KAPI_GORSELI}
         alt={KAPI_ALT}
@@ -332,9 +331,11 @@ function YilbasiMobilSahne() {
         fetchPriority="high"
         sizes="(max-width: 767px) 100vw, 1px"
         quality={82}
-        className="origin-[62%_62%] scale-[1.22] object-cover object-[55%_42%]"
+        className="object-cover object-[55%_22%]"
       />
-      <div aria-hidden className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-charcoal to-transparent" />
+      {/* Üstte çubuk yazılarının, altta başlığın okunması için yumuşak geçişler */}
+      <div aria-hidden className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-charcoal/70 to-transparent" />
+      <div aria-hidden className="absolute inset-x-0 bottom-0 h-[38%] bg-gradient-to-t from-charcoal via-charcoal/80 to-transparent" />
     </div>
   );
 }

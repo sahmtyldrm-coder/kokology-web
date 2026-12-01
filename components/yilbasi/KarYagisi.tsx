@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { YILBASI } from "@/lib/yilbasi";
 
 /**
  * Sayfanın üstünde süzülen kar. Tek <canvas>, tıklamaları engellemez.
@@ -16,7 +17,11 @@ export function KarYagisi() {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    if (!document.documentElement.hasAttribute("data-yilbasi")) return;
+    // <head> betiği <html data-yilbasi> ekliyor; ama bir hidrasyon farkında
+    // (ör. iOS Safari'nin telefon numaralarını bağlantıya çevirmesi) React
+    // <html>'i yeniden kurup bu özniteliği silebiliyor. Burada yeniden koy.
+    if (Date.now() >= Date.parse(YILBASI.BITIS)) return;
+    document.documentElement.setAttribute("data-yilbasi", "");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = canvas.getContext("2d");
