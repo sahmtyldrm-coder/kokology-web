@@ -416,7 +416,7 @@ export const menu = {
       alt: "Kokology pilav üstü kokoreç porsiyonu — Bursa Nilüfer Ataevler",
       items: [
         { name: "Tavuklu Pilav", price: 200 as number | null, note: "", image: "/images/urun/kokology-tavuklu-pilav-bursa-nilufer-01.jpg", alt: "Tavuklu pilav porsiyonu, domates ve turşu ile — Kokology Bursa Nilüfer Ataevler" },
-        { name: "Sporcu Pilav", price: 300 as number | null, note: "300 gr ızgara bonfile" },
+        { name: "Soslu Tavuklu Sporcu Pilavı", price: 300 as number | null, note: "300 gr ızgara bonfile", image: "/images/urun/kokology-soslu-tavuklu-sporcu-pilavi-bursa-nilufer-01.jpg", alt: "Soslu ızgara tavuklu sporcu pilavı, nohutlu pilav, domates, mısır ve turşu — Kokology Bursa Nilüfer Ataevler" },
         { name: "Kokoreçli Pilav", price: 470 as number | null, note: "", image: "/images/urun/kokology-pilav-ustu-kokorec-bursa-nilufer-05.jpg", alt: "Pilav üstü kokoreç porsiyonu — Kokology Bursa Nilüfer Ataevler" },
       ],
     },
